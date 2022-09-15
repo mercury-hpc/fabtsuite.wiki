@@ -30,9 +30,15 @@ for use in HPC data services.
 
 # Problem
 
-  We identify 7 features required for Mochi that are not thoroughly tested in Exascale HPC environment.
+  We identify 7 features required for Mochi 
+that are not thoroughly tested in Exascale HPC environment.
 
 ## FI_WAIT_FD File Descriptor
+
+ FI_WAIT_FD provides a file descriptor that users can block on (without busy spinning) 
+until there are events to process in the libfabric interface. 
+This allows data services to minimize compute resources when they are idle
+while they arestill responding in a timely manner to new requests.
 
 ## fi_cancel() Function
 
