@@ -5,7 +5,7 @@ that provides new levels of functionality, performance, and reliability for scie
 One key component of Mochi is the use of OpenFabrics Interfaces (OFI), a framework focused on exporting 
 fabric communication services to applications.
 Libfabric is a core component of OFI.
-We have developed a test suite, fabtsuite, to assess libfabric for the features that the Mochi project requires.
+We have developed a test suite, *fabtsuite*, to assess libfabric for the features that the Mochi project requires.
 
 # Introduction
 
