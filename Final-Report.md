@@ -72,10 +72,29 @@ as a large number of clients connect to it and exit over time.
 
 ## Multithreading
 
+  HPC systems are trending towards systems with many cores 
+sharing a single network interface. 
+  Data services will likely utilize multithreading 
+to make more efficient use of these systems. 
+  We need to ensure that multithreaded workloads operate correctly 
+and do not presenta significant performance degradation.
+
 ## Vectored I/O
+
+  HPC systems easily generate structured data.
+For example, a column of a multidimensional array can describe particles 
+in a molecular dynamics code that generate trillions of rows.
+Being able to describe those non-contiguous requests 
+with a list of offset-length vectors, 
+and then transfering that request in a single operation 
+gives the network transport a chance to deliver data with
+lower latency and higher bandwidth.
 
 ## MPI Interoperability
 
+  When an application uses both MPI and libfabric,
+MPI may use libfabric in a way that conflicts with 
+the appication's use of libfabric.
 
 # Background
 
