@@ -87,11 +87,18 @@ as a large number of clients connect to it and exit over time.
 
 # Experiment
 
+  We tested one local system and two HPC systems for the 6 features.
+
 # Discussion
 
 # Conclusion
 
+  Although libfabric provides an extensive set of unit testing, 
+our test suite can provide an alternative set of exa-scalable tests in HPC.
+
 # Future Work
+
+  Our test suite is fully open-source and anyone can extend it.
 
 # Acknowledgement
 
