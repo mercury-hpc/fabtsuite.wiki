@@ -1,11 +1,27 @@
 # Abstract
 
-  The Mochi project [1] explores a software defined storage approach for composing storage services 
+  The Mochi project explores a software defined storage approach for composing storage services 
 that provides new levels of functionality, performance, and reliability for science applications at extreme scale. 
-One key component of Mochi is Mercury [2] that utilizes libfabric [3].
+One key component of Mochi is the use of OpenFabrics Interfaces (OFI), a framework focused on exporting 
+fabric communication services to applications.
+Libfabric is a core component of OFI.
+We have developed a test suite to assess libfabric for the features that the Mochi project requires.
 
 # Introduction
 
+  The Mochi project [1]  provides a set of software building blocks for rapid construction of custom,
+composable HPC data services. These building blocks rely upon the libfabric [2] network transport
+library, by way of the Mercury RPC library [3], for high-performance network support on most HPC
+platforms.
+
+Mochi and Mercury impose specific requirements on network transport libraries, and libfabric’s
+OFI interface meets all of these requirements. We have found, however, that many of the
+features that we rely upon are not as thoroughly tested as the features that are more routinely
+used in other environments (e.g., by message-passing libraries).
+The objective of the Mochi Libfabric Test Suite is to evaluate the specific libfabric features
+required by Mochi in a controlled, reproducible manner, with minimal external dependencies, so
+that stakeholders can quickly assess the suitability of different providers for use in HPC data
+services.
 # Problem
 
 # Background
@@ -24,6 +40,8 @@ One key component of Mochi is Mercury [2] that utilizes libfabric [3].
 
 # Acknowledgement
 
-# Reference
+# References
 
 1. https://mochi.readthedocs.io/
+2. https://ofiwg.github.io/libfabric/
+3. https://mercury-hpc.github.io/
