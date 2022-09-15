@@ -1,30 +1,55 @@
 # Abstract
 
   The Mochi project explores a software defined storage approach for composing storage services 
-that provides new levels of functionality, performance, and reliability for science applications at extreme scale. 
-One key component of Mochi is the use of OpenFabrics Interfaces (OFI), a framework focused on exporting 
-fabric communication services to applications.
+that provides new levels of functionality, performance, and reliability 
+for science applications at extreme scale. 
+  One key component of Mochi is the use of OpenFabrics Interfaces (OFI), 
+a framework focused on exporting fabric communication services to applications.
 Libfabric is a core component of OFI.
-We have developed a test suite, *fabtsuite*, to assess libfabric for the features that the Mochi project requires.
+  We have developed a test suite, *fabtsuite*, to assess libfabric 
+for the features that the Mochi project requires.
 
 # Introduction
 
-  The Mochi project [1]  provides a set of software building blocks for rapid construction of custom,
-composable HPC data services. These building blocks rely upon the libfabric [2] network transport
-library, by way of the Mercury RPC library [3], for high-performance network support on most HPC
-platforms.
+  The Mochi project [1]  provides a set of software building blocks 
+for rapid construction of custom, composable HPC data services. 
+  These building blocks rely upon the libfabric [2] network transport library, 
+by way of the Mercury RPC library [3], 
+for high-performance network support on most HPC platforms.
 
-Mochi and Mercury impose specific requirements on network transport libraries, and libfabric’s
-OFI interface meets all of these requirements. We have found, however, that many of the
-features that we rely upon are not as thoroughly tested as the features that are more routinely
-used in other environments (e.g., by message-passing libraries).
-The objective of the Mochi Libfabric Test Suite is to evaluate the specific libfabric features
-required by Mochi in a controlled, reproducible manner, with minimal external dependencies, so
-that stakeholders can quickly assess the suitability of different providers for use in HPC data
-services.
+  Mochi and Mercury impose specific requirements on network transport libraries, 
+and libfabric’s OFI interface meets all of these requirements. 
+  We have found, however, that many of the
+features that we rely upon are not as thoroughly tested as the features 
+that are more routinely used in other environments (e.g., by message-passing libraries).
+  The objective of the Mochi libfabric test suite, fabtsuite, 
+is to evaluate the specific libfabric features required by Mochi 
+in a controlled, reproducible manner, with minimal external dependencies, 
+so that stakeholders can quickly assess the suitability of different providers 
+for use in HPC data services.
+
 # Problem
 
+  We identify 7 features required for Mochi that are not thoroughly tested in Exascale HPC environment.
+
+## FI_WAIT_FD File Descriptor Support
+
+## fi_cancel() Function Support
+
+## Cross-Job Communication
+
+## Graceful Resources Clean-up
+
+## Multi-thread Support
+
+## Vectored I/O
+
+## MPI Interoperability
+
+
 # Background
+
+
 
 # Solution
 
