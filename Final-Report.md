@@ -62,6 +62,14 @@ exchanging both messages and RMA transfers.
 
 ## Graceful Resources Clean-up
 
+  Mercury uses connectionless RDM endpoints in libfabric,
+but some providers internally allocate resources or memory buffers on a per-peer basis. 
+  We need to make sure that these resources are correctly released 
+when those peers exit. 
+  In the data service use case, 
+a single daemon may be relatively long-lived 
+as a large number of clients connect to it and exit over time.
+
 ## Multithreading
 
 ## Vectored I/O
