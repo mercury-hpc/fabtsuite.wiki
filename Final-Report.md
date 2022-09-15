@@ -32,15 +32,15 @@ for use in HPC data services.
 
   We identify 7 features required for Mochi that are not thoroughly tested in Exascale HPC environment.
 
-## FI_WAIT_FD File Descriptor Support
+## FI_WAIT_FD File Descriptor
 
-## fi_cancel() Function Support
+## fi_cancel() Function
 
 ## Cross-Job Communication
 
 ## Graceful Resources Clean-up
 
-## Multi-thread Support
+## Multithreading
 
 ## Vectored I/O
 
