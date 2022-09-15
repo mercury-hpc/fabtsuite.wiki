@@ -30,8 +30,8 @@ for use in HPC data services.
 
 # Problem
 
-  We identify 7 features required for Mochi 
-that are not thoroughly tested in Exascale HPC environment.
+  We identify 7 features that are required for Mochi 
+but not thoroughly tested in Exascale HPC environment.
 
 ## FI_WAIT_FD File Descriptor
 
