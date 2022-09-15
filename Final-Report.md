@@ -44,13 +44,21 @@ while they arestill responding in a timely manner to new requests.
 
  fi_cancel() is used to cancel pending asynchronous operations and 
 permit the reuse of memory buffers that were previously associated with those operations. 
-This is necessary for graceful shutdown of persistent services 
+  This is necessary for graceful shutdown of persistent services 
 that have pending buffers posted. 
-It is also necessary for fault tolerant use cases, 
+  It is also necessary for fault tolerant use cases, 
 in which a process must cancel pending operations
 before re-issuing them to a secondary server.
 
 ## Cross-Job Communication
+
+  HPC applications or collections of processes are typically launched 
+with a parallel job launcher, like *mpiexec*, *aprun*, or *srun*. 
+  For many data service use cases, we need to be able to launch service daemons
+separately from applications.
+  The separately launched collections of processes 
+must be able to communicate with each other 
+exchanging both messages and RMA transfers.
 
 ## Graceful Resources Clean-up
 
