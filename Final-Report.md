@@ -98,7 +98,8 @@ the appication's use of libfabric.
 
 # Background
 
-  
+  The libfabric has many providers.
+A provider may use memory-registration cache.
 
 
 # Solution
@@ -106,6 +107,8 @@ the appication's use of libfabric.
   We have developed *fabtsuite*. 
 It has one test program that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
 
+  `fabtput` RDMA-writes multiple non-contiguous buffer segments at once 
+using solitary `fi_writemsg(3)` calls.
 
 # Experiment
 
