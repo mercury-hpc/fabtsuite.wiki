@@ -77,7 +77,7 @@ sharing a single network interface.
   Data services will likely utilize multithreading 
 to make more efficient use of these systems. 
   We need to ensure that multithreaded workloads operate correctly 
-and do not presenta significant performance degradation.
+and do not present a significant performance degradation.
 
 ## Vectored I/O
 
@@ -98,11 +98,14 @@ the appication's use of libfabric.
 
 # Background
 
+  
 
 
 # Solution
 
-  We have developed **fabtsuite**.
+  We have developed *fabtsuite*. 
+It has one test program that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
+
 
 # Experiment
 
