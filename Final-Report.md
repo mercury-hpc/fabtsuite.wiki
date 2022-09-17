@@ -129,6 +129,8 @@ our test suite can provide an alternative set of exa-scalable tests in HPC.
 
 # Glossary
 
+**CQ**: Circular Queue
+
 **MR**: Memory Registration
 
 **RDMA**: Remote Direct Memory Access
