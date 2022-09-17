@@ -127,8 +127,19 @@ our test suite can provide an alternative set of exa-scalable tests in HPC.
 
 # Acknowledgement
 
+# Glossary
+
+**MR**: Memory Registration
+
+**RDMA**: Remote Direct Memory Access
+
+**rcvr**: receiver
+
+**xmtr**: transmitter
+
 # References
 
 1. https://mochi.readthedocs.io/
 2. https://ofiwg.github.io/libfabric/
 3. https://mercury-hpc.github.io/
+
