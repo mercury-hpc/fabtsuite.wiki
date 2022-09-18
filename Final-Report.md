@@ -135,6 +135,8 @@ our test suite can provide an alternative set of exa-scalable tests in HPC.
 
 **RDMA**: Remote Direct Memory Access
 
+**RMA**: Remote Memory Access
+
 **rcvr**: receiver
 
 **xmtr**: transmitter
