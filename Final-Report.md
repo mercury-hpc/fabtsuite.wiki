@@ -98,9 +98,14 @@ the appication's use of libfabric.
 
 # Background
 
-  The libfabric has many providers.
+  The libfabric supports many providers.
 A provider may use memory-registration cache.
+  The libfabric provides a test suite [4] for different providers. 
+It doesn't test any MPI application that calls MPI APIs.
+Multi-node test is performed using `ssh` command.
 
+  Mercury NA layer has some basic tests [5].
+  Mercury uses a plugin artchitecture for libfabric.
 
 # Solution
 
@@ -133,6 +138,8 @@ our test suite can provide an alternative set of exa-scalable tests in HPC.
 
 **MR**: Memory Registration
 
+**NA**: Network Abstraction
+
 **RDMA**: Remote Direct Memory Access
 
 **RMA**: Remote Memory Access
@@ -146,4 +153,5 @@ our test suite can provide an alternative set of exa-scalable tests in HPC.
 1. https://mochi.readthedocs.io/
 2. https://ofiwg.github.io/libfabric/
 3. https://mercury-hpc.github.io/
-
+4. https://github.com/ofiwg/libfabric/tree/main/fabtests
+5. https://github.com/mercury-hpc/mercury/tree/master/Testing/na
