@@ -103,11 +103,13 @@ A provider may use memory-registration cache.
   The libfabric provides a test suite [4] for different providers. 
 It doesn't test any MPI application that calls MPI APIs.
 Multi-node test is performed using `ssh` command.
+Memory leak test is performed using valgrind.
 
   Mercury NA layer has some basic tests [5].
-  Mercury uses a plugin artchitecture for libfabric.
+  Mercury uses a plugin artchitecture for libfabric and MPI.
   Mercury uses CMake build and testing system.
   Mercury test requires kwsys.
+AddressSanitizer is integrated with CMake to check resource leak.
 
 # Solution
 
