@@ -106,6 +106,8 @@ Multi-node test is performed using `ssh` command.
 
   Mercury NA layer has some basic tests [5].
   Mercury uses a plugin artchitecture for libfabric.
+  Mercury uses CMake build and testing system.
+  Mercury test requires kwsys.
 
 # Solution
 
