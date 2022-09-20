@@ -142,15 +142,19 @@ The following table summarizes pass (P) / fail (F) result.
 | cross | P | F | P |
 | thread| P | P | P |
 | vector| P | P | P |
-| MPI-IO| F | F | F |
+| MPI-IO| N | N | N |
+
+The `MPI-IO` feature test is not implemented (N) yet.
 
 
 # Discussion
 
+  The `wait` test requires a slightly longer time allocation than other tests.
+Otherwise, receiver job will not finish on time and generate output.
+
   The `cross` test failure on B is due to system queue issue 
 that doesn't allow to run jobs on more than 3 machines.
 
-  The `MPI-IO` test is not implemented yet.
 
 # Conclusion
 
