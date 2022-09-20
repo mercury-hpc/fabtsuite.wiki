@@ -115,10 +115,12 @@ AddressSanitizer is integrated with CMake to check resource leak.
 
   We have developed *fabtsuite*. 
 It has one test program that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
+Using command-line options, a user can select different operating modes 
+to compare single- and multi-threaded (MT) libfabric operation, 
+compare contiguous (*fi_write*) and vector (*fi_writev*) transfers, and so on.
 
   `fabtput` RDMA-writes multiple non-contiguous buffer segments at once 
 using solitary `fi_writemsg(3)` calls.
-
 # Experiment
 
   We tested one local system and two HPC systems for the 6 features.
