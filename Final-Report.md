@@ -126,10 +126,15 @@ using solitary `fi_writemsg(3)` calls.
 
 ## Single Local Test Script
 
+  We wrote a single test script that tests all options on a single machine.
+This script will help users to ensure that the two applications can communicate properly.
     
-## Multiple CTest Scripts for Multi-node Test
+## Multiple Scripts for Multi-node Test using CTest
 
- 
+  We wrote some parallel batch job scripts for multi-node testing.
+They can be submitted by CTest easily.
+We support both PBS and SLURM.
+
 # Experiment
 
   We tested one local system (A) and two HPC systems (B,C) for the 6 features.
