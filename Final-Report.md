@@ -121,9 +121,21 @@ compare contiguous (*fi_write*) and vector (*fi_writev*) transfers, and so on.
 
   `fabtput` RDMA-writes multiple non-contiguous buffer segments at once 
 using solitary `fi_writemsg(3)` calls.
+
 # Experiment
 
-  We tested one local system and two HPC systems for the 6 features.
+  We tested one local system (A) and two HPC systems (B,C) for the 6 features.
+The following table summarizes pass (P) / fail (F) result.
+
+|Feature| A | B | C |
+|-------|---|---|---|
+| wait  | P | P | P |
+| cancel| P | P | P |
+| cross | P | P | P |
+| thread| P | P | P |
+| vector| P | P | P |
+| MPI-IO| F | F | F |
+
 
 # Discussion
 
