@@ -113,6 +113,8 @@ AddressSanitizer is integrated with CMake to check resource leak.
 
 # Solution
 
+## One Program Two Applications
+
   We have developed *fabtsuite*. 
 It has one test program that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
 Using command-line options, a user can select different operating modes 
@@ -122,6 +124,12 @@ compare contiguous (*fi_write*) and vector (*fi_writev*) transfers, and so on.
   `fabtput` RDMA-writes multiple non-contiguous buffer segments at once 
 using solitary `fi_writemsg(3)` calls.
 
+## Single Local Test Script
+
+    
+## Multiple CTest Scripts for Multi-node Test
+
+ 
 # Experiment
 
   We tested one local system (A) and two HPC systems (B,C) for the 6 features.
@@ -131,7 +139,7 @@ The following table summarizes pass (P) / fail (F) result.
 |-------|---|---|---|
 | wait  | P | P | P |
 | cancel| P | P | P |
-| cross | P | P | P |
+| cross | P | F | P |
 | thread| P | P | P |
 | vector| P | P | P |
 | MPI-IO| F | F | F |
@@ -139,16 +147,27 @@ The following table summarizes pass (P) / fail (F) result.
 
 # Discussion
 
+  The `cross` test failure on B is due to system queue issue 
+that doesn't allow to run jobs on more than 3 machines.
+
+  The `MPI-IO` test is not implemented yet.
+
 # Conclusion
 
   Although libfabric provides an extensive set of unit testing, 
 our test suite can provide an alternative set of exa-scalable tests in HPC.
 
+
 # Future Work
 
   Our test suite is fully open-source and anyone can extend it.
+One can add a new command line option for a new feature testing.
+
+  We provide sample test scripts for HPC systems.
 
 # Acknowledgement
+
+  This project was funded by Department of Energy ECP grant.
 
 # Glossary
 
