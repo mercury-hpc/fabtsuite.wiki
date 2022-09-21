@@ -172,6 +172,10 @@ The following table summarizes pass (P) / fail (F) result.
 
 The `MPI-IO` feature test is not implemented (N) yet.
 
+  We used libfabric 1.15 for testing because
+the default system libfabric version 1.11 did not work.
+Test job simply hangs with libfabric 1.11.
+
 
 # Discussion
 
