@@ -151,7 +151,7 @@ The following table summarizes pass (P) / fail (F) result.
 |Feature| A | B | C |
 |-------|---|---|---|
 | wait  | P | P | P |
-| cancel| P | P | P |
+| cancel| P | P | F |
 | cross | P | F | P |
 | thread| P | P | P |
 | vector| P | P | P |
@@ -165,9 +165,19 @@ The `MPI-IO` feature test is not implemented (N) yet.
   The `wait` test requires a slightly longer time allocation than other tests.
 Otherwise, receiver job will not finish on time and generate output.
 
+  The 'cancel' test failure on C was caused by the INT signal.
+```
+fabtget: caught a signal, exiting.
+real 1.99
+user 0.53
+sys 1.38
+1
+srun: error: SystemB: task 0: Exited with exit code 1
+srun: launch/slurm: _step_signal: Terminating StepId=186257.0
+```
+
   The `cross` test failure on B is due to system queue issue 
 that doesn't allow to run jobs on more than 3 machines.
-
 
 # Conclusion
 
