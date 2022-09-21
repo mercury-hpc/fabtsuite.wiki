@@ -129,6 +129,14 @@ using solitary `fi_writemsg(3)` calls.
   We wrote a single test script that tests all options on a single machine.
 This script will help users to ensure that the two applications can communicate properly.
     
+  The script uses several environment variables to adjust test parameters.
+
+| Name | Purpose |
+|------|---------|
+| FABTSUITE_CANCEL_TIMEOUT|Cancel transfer after *s* seconds. Default value is 2 seconds.|
+| FABTSUITE_RANDOM_FAIL|Fail randomly. Default value is **no**.|
+| FI_MR_CACHE_MAX_SIZE|Disable memory-registration cache when it's set to 0.|
+
 ## Multiple Scripts for Multi-node Test using CTest
 
   We wrote some parallel batch job scripts for multi-node testing.
