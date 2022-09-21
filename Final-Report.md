@@ -143,6 +143,19 @@ This script will help users to ensure that the two applications can communicate 
 They can be submitted by CTest easily.
 We support both PBS and SLURM.
 
+  CTest allows users to run a specific test easily. 
+For example, you can run `wait` feature test only using `-I` option.
+```
+$ ctest -I 2,2
+Test project /home/user/fabtsuite/build
+    Start 2: FI_WAIT_FD
+1/1 Test #2: FI_WAIT_FD .......................   Passed   74.32 sec
+
+100% tests passed, 0 tests failed out of 1
+```
+The `-I` option can specify a range of tests as well.
+For example, if you use `-I 2,3`, it will run both `wait` and `cancel` feature tests.
+
 # Experiment
 
   We tested one local system (A) and two HPC systems (B,C) for the 6 features.
