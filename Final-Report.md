@@ -165,7 +165,7 @@ The `MPI-IO` feature test is not implemented (N) yet.
   The `wait` test requires a slightly longer time allocation than other tests.
 Otherwise, receiver job will not finish on time and generate output.
 
-  The 'cancel' test failure on C was caused by the INT signal.
+  The `cancel` test failure on C was caused by the INT signal.
 ```
 fabtget: caught a signal, exiting.
 real 1.99
