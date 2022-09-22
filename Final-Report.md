@@ -121,6 +121,8 @@ Using command-line options, a user can select different operating modes
 to compare single- and multi-threaded (MT) libfabric operation, 
 compare contiguous (*fi_write*) and vector (*fi_writev*) transfers, and so on.
 
+[[fabtget.svg|fabtget and fabtput]]
+
   `fabtput` RDMA-writes multiple non-contiguous buffer segments at once 
 using solitary `fi_writemsg(3)` calls.
 
