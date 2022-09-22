@@ -117,11 +117,21 @@ AddressSanitizer is integrated with CMake to check resource leak.
 
   We have developed *fabtsuite*. 
 It has one test program that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
-Using command-line options, a user can select different operating modes 
+
+[[fabtget.svg|fabtget and fabtput]]
+
+  Using command-line options, a user can select different operating modes 
 to compare single- and multi-threaded (MT) libfabric operation, 
 compare contiguous (*fi_write*) and vector (*fi_writev*) transfers, and so on.
 
-[[fabtget.svg|fabtget and fabtput]]
+| option | *fabtget* |  *fabtput* |
+| -----  |-----------|------------|
+| cancel| -c | -c  |
+| contiguous |  | -g |
+| reregister| -r | -r  | 
+| wait | -w | -w |
+| session | -n | -n, -k |
+| thread | -p '*i*-*j*' | -p '*i*-*j*' |
 
   `fabtput` RDMA-writes multiple non-contiguous buffer segments at once 
 using solitary `fi_writemsg(3)` calls.
@@ -142,7 +152,7 @@ This script will help users to ensure that the two applications can communicate 
   The script tests a set of command line options in two phases - 1) *get* and 2) *put*.
 The following table summarizes the option set for each phase.
 
-| option set     | get  phase |  put  phase |
+| option set     | *get*  phase |  *put*  phase |
 | ------  |------------|-------------|
 | default | Y | Y |
 | cacheless| Y | Y |
@@ -195,7 +205,7 @@ The `MPI-IO` feature test is not implemented (N) yet.
 
   We used libfabric 1.15 for testing because
 the default system libfabric version 1.11 did not work.
-Test job simply hangs with libfabric 1.11.
+For example, a test simply hanged with version 1.11 on system B.
 
 
 # Discussion
@@ -217,6 +227,9 @@ srun: launch/slurm: _step_signal: Terminating StepId=186257.0
   The `cross` test failure on B is due to system queue issue 
 that doesn't allow to run jobs on more than 3 machines.
 
+  Resouce leak was checked using AddressSanitzer once
+ although it is not a part of test suite.
+  
 # Conclusion
 
   Although libfabric provides an extensive set of unit testing, 
@@ -227,8 +240,11 @@ our test suite can provide an alternative set of exa-scalable tests in HPC.
 
   Our test suite is fully open-source and anyone can extend it.
 One can add a new command line option for a new feature testing.
+One can add a new C code with MPI APIs.
 
   We provide sample test scripts for HPC systems.
+They can be modified to run on different schedulers like COBALT.
+
 
 # Acknowledgement
 
