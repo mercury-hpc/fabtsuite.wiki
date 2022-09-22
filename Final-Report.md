@@ -139,10 +139,10 @@ This script will help users to ensure that the two applications can communicate 
 | FABTSUITE_RANDOM_FAIL|Fail randomly. Default value is **no**.|
 | FI_MR_CACHE_MAX_SIZE|Disable memory-registration cache when it's set to 0.|
 
-  The script tests a set of command line options in two phases - 1) get and 2) put.
-The following table summarizes the parameter set for each phase.
+  The script tests a set of command line options in two phases - 1) *get* and 2) *put*.
+The following table summarizes the option set for each phase.
 
-| parameter set     | get  phase |  put  phase |
+| option set     | get  phase |  put  phase |
 | ------  |------------|-------------|
 | default | Y | Y |
 | cacheless| Y | Y |
@@ -154,8 +154,9 @@ The following table summarizes the parameter set for each phase.
 | contiguous,reregister,cacheless| N | Y |
 
   As you can see from the above table,
-the script tests `contiguous` set in `put` phase only.
-
+the script tests *contiguous* option in *put* phase only.
+When *cacheless* option is tested,
+the `FI_MR_CACHE_MAX_SIZE` environment variable is set to 0.
 
 ## Multiple Scripts for Multi-node Test using CTest
 
