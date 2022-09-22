@@ -168,6 +168,14 @@ the script tests *contiguous* option in *put* phase only.
 When *cacheless* option is tested,
 the `FI_MR_CACHE_MAX_SIZE` environment variable is set to 0.
 
+ Command line options are supplied to either *faptget* during the *get* phase
+ or *faptput* during the *put* phase except for *cancel* test.
+ That is, if *faptget* starts with a `-w` option, *faptput*
+ runs without `-w` option.
+ However, there is one exception.
+ The *cancel* requires both commands to have `-c` option.
+ 
+ 
 ## Multiple Scripts for Multi-node Test using CTest
 
   We wrote some parallel batch job scripts for multi-node testing.
