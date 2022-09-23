@@ -215,6 +215,7 @@ The `MPI-IO` feature test is not implemented (N) yet.
 the default system libfabric version 1.11 did not work.
 For example, a test simply hanged with version 1.11 on system B.
 
+ Test worked only for **tcp** provider. Other providers like **gni** and **cxi** failed.
 
 # Discussion
 
