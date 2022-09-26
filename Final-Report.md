@@ -173,7 +173,7 @@ it dispatches batch jobs to the compute nodes to execute individual tests.
 This architecture will make it easy to to split off individual test cases for more detailed debugging/analysis.
 
   We wrote one test script for single-node testing and some parallel batch job scripts for multi-node testing.
-The scripts can be submitted by CTest using a single command `make test' 
+The scripts can be submitted by CTest using a single command `make test`
 after compiling the test suite with `make` command.
 For batch jobs, we support both PBS and SLURM.
 
@@ -198,7 +198,7 @@ The following table summarizes pass (P) / fail (F) result.
 |Feature| A | B | C |
 |-------|---|---|---|
 | wait  | P | P | P |
-| cancel| P | P | F |
+| cancel| P | F | F |
 | cross | P | F | P |
 | thread| P | P | P |
 | vector| P | P | P |
