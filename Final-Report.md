@@ -163,6 +163,10 @@ the `FI_MR_CACHE_MAX_SIZE` environment variable is set to 0.
  
 ## Multiple Scripts for Multi-node Test using CTest
 
+  CTest is a free (unit) testing framework that is integrated with CMake. 
+A CTest test is any command returning an exit code. 
+It does not really matter how the command is issued or what is run.
+
   We wrote some parallel batch job scripts for multi-node testing.
 They can be submitted by CTest easily.
 We support both PBS and SLURM.
