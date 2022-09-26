@@ -171,7 +171,7 @@ It does not really matter how the command is issued or what is run.
 run the front-end CTest script on a login node, and 
 it dispatches batch jobs to the compute nodes to execute individual tests.
 
-  We wrote one test script for single-node teing and some parallel batch job scripts for multi-node testing.
+  We wrote one test script for single-node testing and some parallel batch job scripts for multi-node testing.
 The scripts can be submitted by CTest using a single command `make test' 
 after compiling the test suite with `make` command.
 For batch jobs, we support both PBS and SLURM.
