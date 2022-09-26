@@ -170,6 +170,7 @@ It does not really matter how the command is issued or what is run.
   The goal of using CTest is to allow users to compile the test suite with CMake,
 run the front-end CTest script on a login node, and 
 it dispatches batch jobs to the compute nodes to execute individual tests.
+This architecture will make it easy to to split off individual test cases for more detailed debugging/analysis.
 
   We wrote one test script for single-node testing and some parallel batch job scripts for multi-node testing.
 The scripts can be submitted by CTest using a single command `make test' 
