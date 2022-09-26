@@ -167,9 +167,14 @@ the `FI_MR_CACHE_MAX_SIZE` environment variable is set to 0.
 A CTest test is any command returning an exit code. 
 It does not really matter how the command is issued or what is run.
 
-  We wrote some parallel batch job scripts for multi-node testing.
-They can be submitted by CTest easily.
-We support both PBS and SLURM.
+  The goal of using CTest is to allow users to compile the test suite with CMake,
+run the front-end CTest script on a login node, and 
+it dispatches batch jobs to the compute nodes to execute individual tests.
+
+  We wrote one test script for single-node teing and some parallel batch job scripts for multi-node testing.
+The scripts can be submitted by CTest using a single command `make test' 
+after compiling the test suite with `make` command.
+For batch jobs, we support both PBS and SLURM.
 
   CTest allows users to run a specific test easily. 
 For example, you can run `wait` feature test only using `-I` option.
