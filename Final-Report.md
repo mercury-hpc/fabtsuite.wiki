@@ -192,7 +192,7 @@ For example, if you use `-I 2,3`, it will run both `wait` and `cancel` feature t
 
 # Experiment
 
-  We tested one local system (A) and two HPC systems (B,C) for the 6 features.
+  We tested one local system (A) and two ECP systems (B,C) for the 6 features.
 The following table summarizes pass (P) / fail (F) result.
 
 |Feature| A | B | C |
@@ -204,13 +204,8 @@ The following table summarizes pass (P) / fail (F) result.
 | vector| P | P | P |
 | MPI-IO| N | N | N |
 
-The `MPI-IO` feature test is not implemented (N) yet.
-
-  We used libfabric 1.15 for testing because
-the default system libfabric version 1.11 did not work.
-For example, a test simply hanged with version 1.11 on system B.
-
- Test worked only for **tcp** provider. Other providers like **gni** and **cxi** failed.
+The `MPI-IO` feature test, which means MPI interoperability, is not implemented (N) yet.
+At this stage, the test suite is functionally correct and can execute on a baseline tcp provider with libfabric 1.15.  
 
 # Discussion
 
@@ -218,6 +213,7 @@ For example, a test simply hanged with version 1.11 on system B.
 Otherwise, receiver job will not finish on time and generate output.
 
   The `cancel` test failure on C was caused by the INT signal.
+
 ```
 fabtget: caught a signal, exiting.
 real 1.99
@@ -237,17 +233,25 @@ that doesn't allow to run jobs on more than 3 machines.
 # Conclusion
 
   Although libfabric provides an extensive set of unit testing, 
-our test suite can provide an alternative set of exa-scalable tests in HPC.
+our test suite can provide an alternative set of exa-scalable tests in ECP systems.
 
+  Our work exposed that it is necessary to get the framework itself working 
+with a broader collection of libraries and additional (RDMA-capable) providers, 
+employ this in existing mochi regression testing, 
+and expand the test cases over time.
 
 # Future Work
 
+  Additional work is needed to validate the test suite and its results 
+on other versions of libfabric and with other libfabric providers.
+
   Our test suite is fully open-source and anyone can extend it.
 One can add a new command line option for a new feature testing.
-One can add a new C code with MPI APIs.
+One can add a new C code with MPI APIs to test MPI inteoperability.
 
-  We provide sample test scripts for HPC systems.
+  We provide sample test scripts for ECP systems that use PBS and SLURM only.
 They can be modified to run on different schedulers like COBALT.
+
 
 
 # Acknowledgement
