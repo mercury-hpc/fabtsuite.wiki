@@ -235,7 +235,7 @@ that doesn't allow to run jobs on more than 3 machines.
   Although libfabric provides an extensive set of unit testing, 
 our test suite can provide an alternative set of exa-scalable tests in ECP systems.
 
-  Our work exposed that it is necessary to get the framework itself working 
+  Our work suggests that it is necessary to get the framework itself working 
 with a broader collection of libraries and additional (RDMA-capable) providers, 
 employ this in existing mochi regression testing, 
 and expand the test cases over time.
@@ -247,10 +247,10 @@ on other versions of libfabric and with other libfabric providers.
 
   Our test suite is fully open-source and anyone can extend it.
 One can add a new command line option for a new feature testing.
-One can add a new C code with MPI APIs to test MPI inteoperability.
+Or one can add a new C code with MPI APIs to test MPI inteoperability.
 
   We provide sample test scripts for ECP systems that use PBS and SLURM only.
-They can be modified to run on different schedulers like COBALT.
+They can be modified further to run on different schedulers like COBALT.
 
 
 
