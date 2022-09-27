@@ -160,22 +160,19 @@ the `FI_MR_CACHE_MAX_SIZE` environment variable is set to 0.
  However, there is one exception.
  The *cancel* requires both commands to have `-c` option.
  
- 
 ## Multiple Scripts for Multi-node Test using CTest
 
+###  CTest
   CTest is a free (unit) testing framework that is integrated with CMake. 
 A CTest test is any command returning an exit code. 
 It does not really matter how the command is issued or what is run.
 
-  The goal of using CTest is to allow users to compile the test suite with CMake,
+  The goal of using CTest is to allow users
+to compile the test suite with CMake,
 run the front-end CTest script on a login node, and 
-it dispatches batch jobs to the compute nodes to execute individual tests.
-This architecture will make it easy to to split off individual test cases for more detailed debugging/analysis.
-
-  We wrote one test script for single-node testing and some parallel batch job scripts for multi-node testing.
-The scripts can be submitted by CTest using a single command `make test`
-after compiling the test suite with `make` command.
-For batch jobs, we support both PBS and SLURM.
+dispatch batch jobs to the compute nodes to execute individual tests.
+This architecture will make it easy to to split off individual test cases
+for more detailed debugging/analysis.
 
   CTest allows users to run a specific test easily. 
 For example, you can run `wait` feature test only using `-I` option.
@@ -188,7 +185,22 @@ Test project /home/user/fabtsuite/build
 100% tests passed, 0 tests failed out of 1
 ```
 The `-I` option can specify a range of tests as well.
-For example, if you use `-I 2,3`, it will run both `wait` and `cancel` feature tests.
+For example, if you use `-I 2,3`,
+it will run both `wait` and `cancel` feature tests.
+
+### Multi-node Test
+
+  We wrote one test script for single-node testing and
+some parallel batch job scripts for multi-node testing.
+All scripts can be submitted by CTest using a single command `make test`
+after compiling the test suite with `make` command.
+For batch jobs, we support both PBS and SLURM.
+
+  Each multi-node testing job submits *fabtget* job first on one node
+ and 1 or more *fabtput* job(s) on other node(s).
+ The diagram below illustrates the mult-node testing workflow.
+ 
+[[mnode.svg|Multi-node Workflow]]
 
 # Experiment
 
@@ -204,8 +216,10 @@ The following table summarizes pass (P) / fail (F) result.
 | vector| P | P | P |
 | MPI-IO| N | N | N |
 
-The `MPI-IO` feature test, which means MPI interoperability, is not implemented (N) yet.
-At this stage, the test suite is functionally correct and can execute on a baseline tcp provider with libfabric 1.15.  
+  The `MPI-IO` feature test, which means MPI interoperability,
+is not implemented (N) yet.
+  At this stage, the test suite is functionally correct and
+can execute on a baseline tcp provider with libfabric 1.15.  
 
 # Discussion
 
@@ -233,7 +247,8 @@ that doesn't allow to run jobs on more than 3 machines.
 # Conclusion
 
   Although libfabric provides an extensive set of unit testing, 
-our test suite can provide an alternative set of exa-scalable tests in ECP systems.
+our test suite can provide an alternative set of exa-scalable tests
+in ECP systems.
 
   Our work suggests that it is necessary to get the framework itself working 
 with a broader collection of libraries and additional (RDMA-capable) providers, 
