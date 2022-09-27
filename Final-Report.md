@@ -269,7 +269,7 @@ and expand the test cases over time.
   Additional work is needed to validate the test suite and its results 
 on other versions of libfabric and with other libfabric providers.
 
-  Our test suite is fully open-source and anyone can extend it.
+  Our test suite is fully open-source, and anyone can extend it.
 One can add a new command line option for a new feature testing.
 Or one can add a new C code with MPI APIs to test MPI inteoperability.
 
