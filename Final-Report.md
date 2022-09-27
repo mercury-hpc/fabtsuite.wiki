@@ -1,11 +1,12 @@
 # Abstract
 
-  The Mochi project explores a software defined storage approach for composing storage services 
-that provides new levels of functionality, performance, and reliability 
+  The Mochi project explores a software defined storage approach
+for composing storage services
+that provides new levels of functionality,  performance, and reliability
 for science applications at extreme scale. 
   One key component of Mochi is the use of OpenFabrics Interfaces (OFI), 
 a framework focused on exporting fabric communication services to applications.
-Libfabric is a core component of OFI.
+  Libfabric is a core component of OFI.
   We have developed a test suite, *fabtsuite*, to assess libfabric 
 for the features that the Mochi project requires.
 
@@ -17,11 +18,12 @@ for rapid construction of custom, composable HPC data services.
 by way of the Mercury RPC library [3], 
 for high-performance network support on most HPC platforms.
 
-  Mochi and Mercury impose specific requirements on network transport libraries, 
+  Mochi and Mercury impose specific requirements on network transport libraries,
 and libfabric’s OFI interface meets all of these requirements. 
-  We have found, however, that many of the
-features that we rely upon are not as thoroughly tested as the features 
-that are more routinely used in other environments (e.g., by message-passing libraries).
+  We have found, however, that many of the features
+that we rely upon are not as thoroughly tested as the features 
+that are more routinely used in other environments
+(e.g., by message-passing libraries).
   The objective of the Mochi libfabric test suite, fabtsuite, 
 is to evaluate the specific libfabric features required by Mochi 
 in a controlled, reproducible manner, with minimal external dependencies, 
@@ -63,7 +65,8 @@ exchanging both messages and RMA transfers.
 ## Graceful Resources Clean-up
 
   Mercury uses connectionless RDM endpoints in libfabric,
-but some providers internally allocate resources or memory buffers on a per-peer basis. 
+but some providers internally allocate resources or memory buffers
+on a per-peer basis. 
   We need to make sure that these resources are correctly released 
 when those peers exit. 
   In the data service use case, 
@@ -101,7 +104,8 @@ the appication's use of libfabric.
 ## One Program Two Applications
 
   We have developed *fabtsuite*. 
-It has one test program that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
+It has one test program
+that either runs as a transmitter (*fabtput*) or a receiver (*fabtget*).
 
 [[fabtget.svg|fabtget and fabtput]]
 
@@ -124,7 +128,8 @@ using solitary `fi_writemsg(3)` calls.
 ## Single Local Test Script
 
   We wrote a single test script that tests all options on a single machine.
-This script will help users to ensure that the two applications can communicate properly.
+This script will help users to ensure
+that the two applications can communicate properly.
     
   The script uses several environment variables to adjust test parameters.
 
@@ -134,7 +139,8 @@ This script will help users to ensure that the two applications can communicate 
 | FABTSUITE_RANDOM_FAIL|Fail randomly. Default value is **no**.|
 | FI_MR_CACHE_MAX_SIZE|Disable memory-registration cache when it's set to 0.|
 
-  The script tests a set of command line options in two phases - 1) *get* and 2) *put*.
+  The script tests a set of command line options in two phases -
+  1) *get* and 2) *put*.
 The following table summarizes the option set for each phase.
 
 | option set     | *get*  phase |  *put*  phase |
@@ -204,7 +210,8 @@ For batch jobs, we support both PBS and SLURM.
 
 # Experiment
 
-  We tested one local system (A) and two ECP systems (B,C) for the 6 features.
+  We tested 5 features on one local system (A) for single-node test
+  and on two ECP systems (B,C) for the multi-node test.
 The following table summarizes pass (P) / fail (F) result.
 
 |Feature| A | B | C |
@@ -218,15 +225,17 @@ The following table summarizes pass (P) / fail (F) result.
 
   The `MPI-IO` feature test, which means MPI interoperability,
 is not implemented (N) yet.
+  However, we included a provisional script in CTest for future work.
+  
   At this stage, the test suite is functionally correct and
-can execute on a baseline tcp provider with libfabric 1.15.  
+can execute on a baseline TCP provider with libfabric 1.15.  
 
 # Discussion
 
   The `wait` test requires a slightly longer time allocation than other tests.
 Otherwise, receiver job will not finish on time and generate output.
 
-  The `cancel` test failure on C was caused by the INT signal.
+  The `cancel` test failure on C was caused by the interrupt signal.
 
 ```
 fabtget: caught a signal, exiting.
@@ -265,7 +274,7 @@ One can add a new command line option for a new feature testing.
 Or one can add a new C code with MPI APIs to test MPI inteoperability.
 
   We provide sample test scripts for ECP systems that use PBS and SLURM only.
-They can be modified further to run on different schedulers like COBALT.
+They can be modified further to run on different schedulers like Cobalt.
 
 
 
@@ -281,24 +290,26 @@ exascale computing imperative.
 
 # Glossary
 
-**CQ**: Circular Queue
+**ECP**: Exascale Computing Project
+
+**MPI**: Message Passing Interface
 
 **MR**: Memory Registration
-
-**NA**: Network Abstraction
 
 **RDMA**: Remote Direct Memory Access
 
 **RMA**: Remote Memory Access
 
-**rcvr**: receiver
+**PBS**: Portable Batch System
 
-**xmtr**: transmitter
+**RPC**: Remote Procedure Call
+
+**SLURM**: Simple Linux Utility for Resource Management
+
+**TCP**:  Transmission Control Protocol 
 
 # References
 
 1. https://mochi.readthedocs.io/
 2. https://ofiwg.github.io/libfabric/
 3. https://mercury-hpc.github.io/
-4. https://github.com/ofiwg/libfabric/tree/main/fabtests
-5. https://github.com/mercury-hpc/mercury/tree/master/Testing/na
