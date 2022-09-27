@@ -250,7 +250,7 @@ srun: launch/slurm: _step_signal: Terminating StepId=186257.0
   The `cross` test failure on B is due to system queue issue 
 that doesn't allow to run jobs on more than 3 machines.
 
-  Resouce leak was checked using AddressSanitzer once
+  Resource leak was checked using AddressSanitzer once
  although it is not a part of test suite.
   
 # Conclusion
